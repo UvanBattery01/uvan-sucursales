@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,7 +17,7 @@ gtag('config', 'G-EWG0CZP7FY');
 
 <title>UVAN BATTERY | Expertos en baterías para automóvil en México</title>
 
-<meta name="description" content="UVAN BATTERY - Expertos en baterías para automóvil. Venta, instalación, diagnóstico y envío a domicilio. Encuentra la batería ideal para tu vehículo.">
+<meta name="description" content="UVAN BATTERY. Encuentra la batería ideal para tu automóvil. Diagnóstico, instalación y envío a domicilio gratis, sujeto a cobertura. 7 sucursales.">
 
 <meta name="keywords" content="baterías, batería para auto, baterías México, UVAN BATTERY, Gonher, LTH, América Racing, Xtreme, Eagle Cars">
 
@@ -50,11 +51,12 @@ gtag('config', 'G-EWG0CZP7FY');
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 
-<!-- Fuente -->
+<!-- Fuentes e iconos -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <!-- CSS -->
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <link rel="stylesheet" href="menu.css?v=1">
 
 <!-- Schema.org -->
@@ -102,39 +104,80 @@ gtag('config', 'G-EWG0CZP7FY');
   "areaServed":[
     "Chicoloapan",
     "Texcoco",
-    "Los Reyes",
     "Nezahualcóyotl",
     "Ixtapaluca",
-    "Santa Rosa"
+    "Santa Rosa",
+    "Iztapalapa"
   ],
   "sameAs":[
-    "https://www.facebook.com/TUFACEBOOK",
-    "https://www.instagram.com/TUINSTAGRAM",
-    "https://www.tiktok.com/@TUTIKTOK"
+    "https://www.facebook.com/share/1DAuWv9yeU/",
+    "https://www.instagram.com/bateriasuvan",
+    "https://www.tiktok.com/@uvan.battery"
   ]
 }
 </script>
+
+<!-- Service Worker -->
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register("/sw.js?v=5");
+    navigator.serviceWorker.register("/sw.js?v=6")
+      .catch(error => console.warn("Service Worker:", error));
   });
 }
 </script>
 
+<!-- Leaflet -->
 <link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-</head>
-<body>
+<!-- Activación automática de Navidad -->
+<script>
+const fechaNavidad = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Mexico_City",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).formatToParts(new Date());
 
+const partesFecha = Object.fromEntries(
+  fechaNavidad.map(p => [p.type, p.value])
+);
+
+const fechaActual =
+  `${partesFecha.year}-${partesFecha.month}-${partesFecha.day}`;
+
+const modoNavidad =
+  fechaActual >= "2026-12-01" &&
+  fechaActual < "2027-01-07";
+
+if (modoNavidad) {
+  document.documentElement.classList.add("navidad");
+}
+</script>
+
+<style>
+.navidad-only {
+  display: none;
+}
+html.navidad .navidad-only {
+  display: block;
+}
+html.navidad .normal-only {
+  display: none;
+}
+</style>
+
+</head>
+
+<body>
 
 <!-- Barra superior -->
 <header class="topbar">
 
-<button id="menuBtn" class="menu-btn">
+<button id="menuBtn" class="menu-btn" aria-label="Abrir menú">
 ☰
 </button>
 
@@ -150,7 +193,10 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
 <div class="menu-header">
 
-<img src="1000076225.png" class="menu-logo">
+<img src="1000076225.png"
+data-navidad-src="logo-navidad.png"
+class="menu-logo"
+alt="UVAN BATTERY">
 
 <h2>UVAN BATTERY</h2>
 
@@ -161,7 +207,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <div class="menu-links">
 
 <a href="/tienda/index.html">
-    <i class="fas fa-store"></i>
+    <span class="material-symbols-rounded">storefront</span>
     <span>Tienda</span>
 </a>
 
@@ -189,50 +235,142 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
 <a class="menu-whatsapp"
 href="https://wa.me/525615855066"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 
 💬 Cotizar por WhatsApp
 
 </a>
 
 <div class="menu-footer">
-
-Versión 2.0
-
+    <span class="navidad-only">Edición Navidad 2026</span>
+    <span class="normal-only">Versión 2.0</span>
 </div>
 
 </nav>
 
+<!-- Encabezado principal -->
 <header class="hero">
-<img src="1000056332.png?v=2" class="logo" alt="UVAN BATTERY">
+
+<!-- Decoración navideña -->
+<div class="christmas-lights navidad-only" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="snow-layer navidad-only" aria-hidden="true"></div>
+
+<div class="christmas-label navidad-only">
+    ✦ NAVIDAD 2026 ✦
+</div>
+
+<img src="1000056332.png?v=2"
+data-navidad-src="logo-navidad.png"
+class="logo"
+alt="UVAN BATTERY">
 
 <h1>UVAN BATTERY</h1>
-<p>🔋Expertos en baterías 🔋</p>
 
+<p>Expertos en baterías</p>
+
+<div class="christmas-greeting navidad-only">
+    El orgullo de llevarte a donde quieras
+</div>
+
+<!-- Banner comercial -->
 <div class="promo">
-<h2>LA ENERGÍA QUE TU AUTO NECESITA
-Encuentra la batería ideal con asesoría especializada, diagnóstico e instalación GRATIS.</h2>
-<p>*Ven a cualquiera de nuestras sucursales*</p>
 
-<a class="btn" href="https://wa.me/525615855066?text=Hola,%20quiero%20cotizar%20una%20batería">
-💬 Cotizar por WhatsApp
-</a>
+<div class="navidad-only">
+
+<div class="season-tag">
+    🎄 VIAJA CON TRANQUILIDAD
+</div>
+
+<h2>
+Esta Navidad, que nada detenga tu camino.
+</h2>
+
+<p>
+Disfruta estas fiestas con la energía que tu vehículo necesita.
+Nosotros llevamos tu batería hasta donde estés.
+</p>
 
 </div>
 
+<div class="normal-only">
+
+<h2>LA ENERGÍA QUE TU AUTO NECESITA</h2>
+
+<p>
+Encuentra la batería ideal con asesoría especializada.
+</p>
+
+</div>
+
+<div class="service-benefits">
+
+    <div class="service-benefit">
+        <span class="material-symbols-rounded">local_shipping</span>
+        <strong>Envío a domicilio</strong>
+        <small>GRATIS</small>
+    </div>
+
+    <div class="service-benefit">
+        <span class="material-symbols-rounded">build</span>
+        <strong>Instalación</strong>
+        <small>GRATIS</small>
+    </div>
+
+    <div class="service-benefit">
+        <span class="material-symbols-rounded">battery_charging_full</span>
+        <strong>Diagnóstico</strong>
+        <small>GRATIS</small>
+    </div>
+
+</div>
+
+<a class="btn"
+href="https://wa.me/525615855066?text=Hola%2C%20quiero%20cotizar%20una%20bater%C3%ADa"
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-whatsapp"></i>
+Cotizar por WhatsApp
+
+</a>
+
+<p class="coverage-note">
+Servicio a domicilio sujeto a cobertura.
+</p>
+
+</div>
+
+<!-- Buscador de baterías -->
 <section class="buscador" id="buscador">
 
-<h2 class="titulo">🔍 Encuentra la batería para tu vehículo</h2>
+<h2 class="titulo">
+🔍 Encuentra la batería para tu vehículo
+</h2>
 
-<select id="marca">
+<select id="marca" aria-label="Marca del vehículo">
 <option value="">Selecciona la marca</option>
 </select>
 
-<select id="modelo" disabled>
+<select id="modelo" aria-label="Modelo del vehículo" disabled>
 <option value="">Selecciona el modelo</option>
 </select>
 
-<select id="anio" disabled>
+<select id="anio" aria-label="Año del vehículo" disabled>
 <option value="">Selecciona el año</option>
 </select>
 
@@ -246,9 +384,14 @@ Encuentra la batería ideal con asesoría especializada, diagnóstico e instalac
 
 </header>
 
+<!-- Sucursales activas -->
 <section id="sucursales">
 
 <h2 class="titulo">📍 Encuentra tu sucursal</h2>
+
+<p class="branch-subtitle">
+7 sucursales cerca de ti
+</p>
 
 <div class="card" id="sucursal-cercana">
 
@@ -264,126 +407,242 @@ Presiona el botón para encontrar la sucursal más cercana.
 
 </div>
 
-<a class="card" href="https://maps.app.goo.gl/4W1RzfpkU6i9hMK9A?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/4W1RzfpkU6i9hMK9A?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Texcoco (Expertos en Baterías)</h3>
 <div class="estado" id="estado-texcoco"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/QEeo3t36j5KMwzyu8?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/QEeo3t36j5KMwzyu8?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Chicoloapan</h3>
 <div class="estado" id="estado-chicoloapan"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/A11rtbJjdXdE9HYS7?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/A11rtbJjdXdE9HYS7?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Zaragoza</h3>
 <div class="estado" id="estado-zaragoza"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/Et2z9b3M82bMTGMa6?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/Et2z9b3M82bMTGMa6?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Central de Abastos</h3>
 <div class="estado" id="estado-central"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/74hsA9DufqnR7Pat6?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/74hsA9DufqnR7Pat6?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Santa Rosa Outlet</h3>
 <div class="estado" id="estado-santarosa"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/dQoh16cAvsxBdRTa6?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/dQoh16cAvsxBdRTa6?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Nezahualcóyotl</h3>
 <div class="estado" id="estado-neza"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
+
 </a>
 
-<a class="card" href="https://maps.app.goo.gl/yoqcMZ3RxHW75azX9?g_st=ac" target="_blank">
+<a class="card"
+href="https://maps.app.goo.gl/yoqcMZ3RxHW75azX9?g_st=ac"
+target="_blank"
+rel="noopener noreferrer">
+
 <h3>⚡ Ixtapaluca</h3>
 <div class="estado" id="estado-ixtapaluca"></div>
 <span>🚗 Toca la tarjeta para abrir Google Maps →</span>
-</a>
 
-<a class="card" href="https://maps.app.goo.gl/f3D7Zm8CJuu56M6t5?g_st=ac" target="_blank">
-<h3>⚡ Chimalhuacán</h3>
-<div class="estado" id="estado-chimalhuacan"></div>
-<span>🚗 Toca la tarjeta para abrir Google Maps →</span>
-</a>
-
-<a class="card" href="https://maps.app.goo.gl/ZbhjniLhFK2E5akT6" target="_blank">
-    <h3>⚡ Ermita</h3>
-<div class="estado" id="estado-ermita"></div>
-<span>🚗 Toca la tarjeta para abrir Google Maps →</span>
 </a>
 
 </section>
 
+<!-- Mapa -->
 <section class="mapa-section">
 
-    <h2 class="titulo">🗺️ Encuentra tu sucursal</h2>
+<h2 class="titulo">🗺️ Nuestras sucursales</h2>
 
-    <p class="mapa-texto">
-        Explora nuestras sucursales y obtén indicaciones fácilmente.
-    </p>
+<p class="mapa-texto">
+Explora nuestras ubicaciones y obtén indicaciones fácilmente.
+</p>
 
-    <div id="map"></div>
+<div id="map"></div>
 
 </section>
 
+<!-- Mensaje navideño -->
+<section class="christmas-message navidad-only">
+
+<div class="christmas-message-icon">✦</div>
+
+<h2>Gracias por acompañarnos en cada camino.</h2>
+
+<p>
+De parte de todo el equipo de UVAN BATTERY,
+te deseamos una Feliz Navidad y un próspero Año Nuevo.
+</p>
+
+<strong>Que la energía nunca falte en tu camino.</strong>
+
+</section>
+
+<!-- Redes sociales -->
 <section class="social-section">
-    <h2>Síguenos en Redes Sociales</h2>
-    <p>Entérate de promociones, consejos, novedades y mucho más.</p>
 
-    <div class="social-links">
-        <a href="https://www.facebook.com/share/1DAuWv9yeU/" target="_blank" rel="noopener noreferrer" class="facebook">
-            <i class="fab fa-facebook-f"></i>
-            Facebook
-        </a>
+<h2>Síguenos en Redes Sociales</h2>
 
-        <a href="https://www.instagram.com/bateriasuvan?igsh=aGxydjVpb3B6eDF2" target="_blank" rel="noopener noreferrer" class="instagram">
-            <i class="fab fa-instagram"></i>
-            Instagram
-        </a>
+<p>
+Entérate de promociones, consejos, novedades y mucho más.
+</p>
 
-        <a href="https://www.tiktok.com/@uvan.battery?_r=1&_t=ZS-97vvM2DtoMK" target="_blank" rel="noopener noreferrer" class="tiktok">
-            <i class="fab fa-tiktok"></i>
-            TikTok
-        </a>
-    </div>
+<div class="social-links">
+
+<a href="https://www.facebook.com/share/1DAuWv9yeU/"
+target="_blank"
+rel="noopener noreferrer"
+class="facebook">
+
+<i class="fab fa-facebook-f"></i>
+Facebook
+
+</a>
+
+<a href="https://www.instagram.com/bateriasuvan?igsh=aGxydjVpb3B6eDF2"
+target="_blank"
+rel="noopener noreferrer"
+class="instagram">
+
+<i class="fab fa-instagram"></i>
+Instagram
+
+</a>
+
+<a href="https://www.tiktok.com/@uvan.battery?_r=1&_t=ZS-97vvM2DtoMK"
+target="_blank"
+rel="noopener noreferrer"
+class="tiktok">
+
+<i class="fab fa-tiktok"></i>
+TikTok
+
+</a>
+
+</div>
+
 </section>
 
+<!-- Pie de página -->
+<footer class="footer">
+
+<img src="1000076225.png"
+data-navidad-src="logo-navidad.png"
+class="footer-logo"
+alt="UVAN BATTERY">
+
+<h3>UVAN BATTERY</h3>
+
+<p>El orgullo de llevarte a donde quieras</p>
+
+<div class="footer-links">
+    <a href="index.html">Inicio</a>
+    <a href="/tienda/index.html">Tienda</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="#sucursales">Sucursales</a>
+</div>
+
+<div class="footer-horario">
+    <strong>Horarios generales</strong>
+    <p>Lunes a viernes: 8:00 a 19:00</p>
+    <p>Sábados: 9:00 a 18:00</p>
+    <p>Domingos: consultar disponibilidad por sucursal.</p>
+</div>
+
+<p>WhatsApp: 56 1585 5066</p>
+
+<div class="copyright">
+© <span id="copyright-year">2026</span> UVAN BATTERY.
+Todos los derechos reservados.
+</div>
+
+</footer>
+
+<!-- WhatsApp flotante -->
 <a class="float"
 href="https://wa.me/525615855066"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
+
+<i class="fab fa-whatsapp"></i>
 WhatsApp
+
 </a>
 
-<a class="float"
-href="https://wa.me/525615855066"
-target="_blank">
-WhatsApp
-</a>
-
+<!-- Notificaciones -->
 <div id="popup" class="popup">
 
 <div class="popup-logo">🔋</div>
 
 <div class="popup-texto">
+
 <strong>UVAN BATTERY</strong>
 <p id="mensaje"></p>
-</div>
 
 </div>
 
-<script src="script.js?v=8"></script>
+</div>
+
+<!-- Scripts principales -->
+<script src="script.js?v=9"></script>
 <script src="menu.js?v=1"></script>
 <script src="buscador.js?v=1"></script>
+<script src="mapa.js?v=3"></script>
 
-<script src="mapa.js?v=2"></script>
+<!-- Logos navideños y año automático -->
+<script>
+if (modoNavidad) {
+  document.querySelectorAll("[data-navidad-src]").forEach(img => {
+    const original = img.src;
 
+    img.addEventListener("error", () => {
+      img.src = original;
+    }, { once: true });
 
+    img.src = img.dataset.navidadSrc;
+  });
+}
+
+document.getElementById("copyright-year").textContent =
+  partesFecha.year;
+</script>
 
 </body>
 </html>
