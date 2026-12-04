@@ -643,6 +643,272 @@ if (modoNavidad) {
 document.getElementById("copyright-year").textContent =
   partesFecha.year;
 </script>
+<!-- MÚSICA NAVIDEÑA UVAN BATTERY -->
+<style>
+#christmasMusic {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #d4af67;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #173453, #091b30);
+    color: #f4dfab;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.35);
+    z-index: 999;
+    cursor: pointer;
+    transition: background .3s, transform .3s;
+}
 
+#christmasMusic[hidden] {
+    display: none;
+}
+
+#christmasMusic:hover {
+    transform: translateY(-3px);
+}
+
+#christmasMusic[aria-pressed="true"] {
+    background: linear-gradient(145deg, #198754, #12653d);
+}
+
+#christmasMusic:focus-visible {
+    outline: 3px solid #d4af67;
+    outline-offset: 3px;
+}
+
+@media(max-width:700px) {
+    #christmasMusic {
+        left: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
+    }
+}
+</style>
+
+<button id="christmasMusic"
+    type="button"
+    hidden
+    aria-label="Activar música navideña"
+    aria-pressed="false"
+    title="Activar música navideña">
+
+    <span class="material-symbols-rounded"
+          aria-hidden="true">
+        music_off
+    </span>
+
+</button>
+
+<script>
+(() => {
+
+    if (typeof modoNavidad === "undefined" || !modoNavidad) return;
+
+    const button = document.getElementById("christmasMusic");
+    const Audio = window.AudioContext || window.webkitAudioContext;
+
+    if (!Audio) return;
+
+    button.hidden = false;
+
+    let ctx, master, timer;
+    let playing = false;
+    let busy = false;
+    let next = 0;
+    let pos = 0;
+
+    // Jingle Bells
+    const melody = [
+        [64,1],[64,1],[64,2],
+        [64,1],[64,1],[64,2],
+        [64,1],[67,1],[60,1.5],[62,.5],[64,4],
+
+        [65,1],[65,1],[65,1.5],[65,.5],
+        [65,1],[64,1],[64,1],[64,.5],[64,.5],
+        [64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+
+        [64,1],[64,1],[64,2],
+        [64,1],[64,1],[64,2],
+        [64,1],[67,1],[60,1.5],[62,.5],[64,4],
+
+        [65,1],[65,1],[65,1.5],[65,.5],
+        [65,1],[64,1],[64,1],[64,.5],[64,.5],
+        [67,1],[67,1],[65,1],[62,1],[60,4]
+    ];
+
+    const beat = .48;
+
+    function bell(note, time, duration) {
+
+        const harmonics = [
+            [1,.36,1],
+            [2,.09,.55],
+            [3,.025,.32]
+        ];
+
+        for (const [ratio, level, decay] of harmonics) {
+
+            const osc = ctx.createOscillator();
+            const env = ctx.createGain();
+
+            osc.type = "sine";
+
+            osc.frequency.value =
+                440 * Math.pow(2,(note-69)/12) * ratio;
+
+            const end = time + Math.max(
+                .08,
+                Math.min(duration+.25,1.5)*decay
+            );
+
+            env.gain.setValueAtTime(.0001,time);
+
+            env.gain.exponentialRampToValueAtTime(
+                level,time+.012
+            );
+
+            env.gain.exponentialRampToValueAtTime(
+                .0001,end
+            );
+
+            osc.connect(env);
+            env.connect(master);
+
+            osc.start(time);
+            osc.stop(end+.02);
+        }
+    }
+
+    function schedule() {
+
+        if (!playing) return;
+
+        if (next < ctx.currentTime) {
+            next = ctx.currentTime+.05;
+        }
+
+        while (next < ctx.currentTime+.2) {
+
+            const [note,duration] = melody[pos];
+
+            bell(note,next,duration*beat);
+
+            next += duration*beat;
+
+            pos = (pos+1)%melody.length;
+
+            if (pos === 0) {
+                next += beat*2;
+            }
+        }
+    }
+
+    function updateButton() {
+
+        const label = playing
+            ? "Silenciar música navideña"
+            : "Activar música navideña";
+
+        button.setAttribute("aria-label",label);
+        button.setAttribute("aria-pressed",String(playing));
+
+        button.title = label;
+
+        button.firstElementChild.textContent =
+            playing ? "music_note" : "music_off";
+    }
+
+    function stopMusic() {
+
+        playing = false;
+
+        clearInterval(timer);
+
+        if (ctx && master) {
+
+            master.gain.cancelScheduledValues(
+                ctx.currentTime
+            );
+
+            master.gain.setTargetAtTime(
+                .0001,ctx.currentTime,.025
+            );
+        }
+
+        updateButton();
+    }
+
+    button.addEventListener("click",async () => {
+
+        if (busy) return;
+
+        if (playing) {
+            stopMusic();
+            return;
+        }
+
+        busy = true;
+
+        try {
+
+            if (!ctx) {
+
+                ctx = new Audio();
+
+                master = ctx.createGain();
+                master.gain.value = .0001;
+
+                master.connect(ctx.destination);
+            }
+
+            await ctx.resume();
+
+            if (ctx.state !== "running" || document.hidden) return;
+
+            master.gain.cancelScheduledValues(
+                ctx.currentTime
+            );
+
+            // Volumen de la música: 20%
+            master.gain.setTargetAtTime(
+                .2,ctx.currentTime,.08
+            );
+
+            playing = true;
+            pos = 0;
+            next = ctx.currentTime+.15;
+
+            schedule();
+
+            timer = setInterval(schedule,50);
+
+            updateButton();
+
+        } catch(error) {
+
+            stopMusic();
+
+            console.warn("Música navideña:",error);
+
+        } finally {
+
+            busy = false;
+        }
+    });
+
+    document.addEventListener("visibilitychange",() => {
+        if (document.hidden) stopMusic();
+    });
+
+    window.addEventListener("pagehide",stopMusic);
+
+})();
+</script>
+<!-- FIN MÚSICA NAVIDEÑA -->
 </body>
 </html>
