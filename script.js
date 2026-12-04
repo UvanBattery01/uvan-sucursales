@@ -1,104 +1,169 @@
-// UVAN BATTERY v4
-console.log("UVAN BATTERY v4");
 
-// ================= POPUPS =================
+// ==========================================================
+// UVAN BATTERY v9 — DICIEMBRE 2026
+// Horarios, geolocalización, notificaciones y navegación
+// ==========================================================
+
+console.log("UVAN BATTERY v9");
+
+// ================= NOTIFICACIONES =================
 
 const mensajes = [
-  "🟢 Venta realizada en Texcoco",
-  "🟢 Venta realizada en Chicoloapan",
-  "🟢 Venta realizada en Central de Abastos",
-  "🟢 Venta realizada en Santa Rosa",
-  "🟢 Venta realizada en Ixtapaluca",
-  "🟢 Venta realizada en Nezahualcóyotl",
-  "🟢 Venta realizada en Chimalhuacán",
-  "🟢 Venta realizada en Ermita",
-  "🚗 Instalación a domicilio completada",
-  "🚚 Servicio a domicilio en camino",
-  "🔋 Cambio de batería realizado",
-  "🔋 Batería instalada correctamente",
-  "⚡ Cliente volvió a arrancar su vehículo",
-  "🔧 Diagnóstico de batería realizado",
-  "🔌 Revisión del sistema de carga completada",
-  "💳 Cliente pagó con tarjeta",
-  "🎁 Promoción aplicada exitosamente",
-  "⭐ Cliente calificó el servicio con 5 estrellas",
-  "😊 Cliente satisfecho con la atención",
-  "📲 Pedido recibido por WhatsApp",
-  "📦 Batería entregada al cliente",
-  "🚘 Servicio express completado",
-  "🏠 Instalación realizada en domicilio",
-  "⏱️ Atención completada en menos de 20 minutos",
-  "🛡️ Garantía entregada al cliente",
-  "💯 Otro cliente eligió UVAN BATTERY",
-  "🔥 Cliente aprovechó la promoción del mes",
-  "🎉 ¡Otra venta completada!",
-  "🏪 ¡Nueva sucursal Zaragoza abierta! "
+  "🔋 Encuentra la batería ideal para tu vehículo",
+  "🚚 Servicio a domicilio GRATIS, sujeto a cobertura",
+  "🔧 Instalación de batería GRATIS",
+  "⚡ Diagnóstico de batería GRATIS",
+  "📍 Contamos con 7 sucursales",
+  "💳 Consulta nuestras opciones de pago",
+  "📲 Cotiza tu batería por WhatsApp",
+  "🛡️ Consulta nuestras opciones de garantía",
+  "🏪 Visita nuestra sucursal Zaragoza",
+  "🚗 Asesoría especializada para tu automóvil"
 ];
+
+if (document.documentElement.classList.contains("navidad")) {
+  mensajes.push(
+    "🎄 Esta Navidad, que nada detenga tu camino",
+    "✨ Viaja con tranquilidad en estas fiestas",
+    "🎅 UVAN BATTERY te desea felices fiestas",
+    "🔋 Prepara tu vehículo para tus viajes de diciembre"
+  );
+}
 
 const popup = document.getElementById("popup");
 const mensaje = document.getElementById("mensaje");
+
 let ultimoIndice = -1;
 
 function mostrarPopup() {
   if (!popup || !mensaje || mensajes.length === 0) return;
+  if (document.hidden) return;
 
   let i;
+
   do {
     i = Math.floor(Math.random() * mensajes.length);
   } while (i === ultimoIndice && mensajes.length > 1);
 
   ultimoIndice = i;
+
   mensaje.textContent = mensajes[i];
+
   popup.classList.add("show");
 
   setTimeout(() => {
     popup.classList.remove("show");
-  }, 4000);
+  }, 4500);
 }
 
-setTimeout(mostrarPopup, 3000);
-setInterval(mostrarPopup, 10000);
+setTimeout(mostrarPopup, 8000);
+setInterval(mostrarPopup, 25000);
 
-// ============== HORARIOS ==============
+// ================= HORARIOS =================
 
 const horarios = {
-  semana: { abre: { h: 8, m: 0 }, cierra: { h: 19, m: 0 } },
-  sabado: { abre: { h: 9, m: 0 }, cierra: { h: 18, m: 0 } },
-  domingo: { abre: { h: 9, m: 0 }, cierra: { h: 15, m: 0 } }
+  semana: { abre: 480, cierra: 1140 },
+  sabado: { abre: 540, cierra: 1080 },
+  domingo: { abre: 540, cierra: 900 }
 };
 
-const sucursales = [
-  "estado-texcoco",
-  "estado-chicoloapan",
-  "estado-zaragoza",
-  "estado-central",
-  "estado-santarosa",
-  "estado-neza",
-  "estado-losreyes",
-  "estado-ixtapaluca",
-  "estado-chimalhuacan",
-  "estado-ermita"
-];
+// Únicamente sucursales activas
 
-function minutosHasta(a, b) {
-  return Math.round((b - a) / 60000);
+const sucursales = {
+  "estado-texcoco": {
+    closedOnSunday: false
+  },
+  "estado-chicoloapan": {
+    closedOnSunday: false
+  },
+  "estado-zaragoza": {
+    closedOnSunday: true
+  },
+  "estado-central": {
+    closedOnSunday: true
+  },
+  "estado-santarosa": {
+    closedOnSunday: false
+  },
+  "estado-neza": {
+    closedOnSunday: false
+  },
+  "estado-ixtapaluca": {
+    closedOnSunday: false
+  }
+};
+
+// Hora oficial del centro de México
+
+function obtenerHoraMexico() {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Mexico_City",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const datos = Object.fromEntries(
+    partes.map(p => [p.type, p.value])
+  );
+
+  const dias = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6
+  };
+
+  return {
+    dia: dias[datos.weekday],
+    minutos: Number(datos.hour) * 60 + Number(datos.minute)
+  };
 }
 
-function hm(min) {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  if (h > 0 && m > 0) return `${h} h ${m} min`;
-  if (h > 0) return `${h} h`;
+function horarioDelDia(dia, config) {
+
+  if (dia === 0 && config.closedOnSunday) {
+    return null;
+  }
+
+  if (dia === 0) return horarios.domingo;
+
+  if (dia === 6) return horarios.sabado;
+
+  return horarios.semana;
+}
+
+function hm(minutos) {
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+
+  if (h > 0 && m > 0) {
+    return `${h} h ${m} min`;
+  }
+
+  if (h > 0) {
+    return `${h} h`;
+  }
+
   return `${m} min`;
 }
 
-function formato(h, m) {
-  const d = new Date();
-  d.setHours(h, m, 0, 0);
-  return d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
+function formato(minutos) {
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+
+  const periodo = h >= 12 ? "p. m." : "a. m.";
+  const hora = h % 12 || 12;
+
+  return `${hora}:${String(m).padStart(2, "0")} ${periodo}`;
 }
 
 function estadoHTML(tipo, titulo, detalle) {
+
   return `
     <div class="estado-box ${tipo}">
       <span class="estado-dot"></span>
@@ -106,100 +171,147 @@ function estadoHTML(tipo, titulo, detalle) {
         <strong>${titulo}</strong><br>
         <small>${detalle}</small>
       </div>
-    </div>`;
-}
-
-function aplicar(id, html) {
-  const e = document.getElementById(id);
-  if (e) e.innerHTML = html;
+    </div>
+  `;
 }
 
 function calcularEstadoSucursal(ahora, config) {
-  const dia = ahora.getDay();
 
-  let h;
-  if (dia >= 1 && dia <= 5) h = horarios.semana;
-  else if (dia === 6) h = horarios.sabado;
-  else h = horarios.domingo;
+  const { dia, minutos } = ahora;
 
-  const abre = new Date(ahora);
-  abre.setHours(h.abre.h, h.abre.m, 0, 0);
+  const horario = horarioDelDia(dia, config);
 
-  const cierra = new Date(ahora);
-  cierra.setHours(h.cierra.h, h.cierra.m, 0, 0);
-
-  if (config.closedOnSunday && dia === 0) {
-    return estadoHTML("closed", "🔴 Cerrado", "Los domingos no abre");
+  if (!horario) {
+    return estadoHTML(
+      "closed",
+      "🔴 Cerrado",
+      "Los domingos no abre. Abre el lunes a las 8:00 a. m."
+    );
   }
 
-  if (ahora >= abre && ahora < cierra) {
-    const faltan = minutosHasta(ahora, cierra);
+  // Sucursal abierta
+
+  if (
+    minutos >= horario.abre &&
+    minutos < horario.cierra
+  ) {
+
+    const faltan = horario.cierra - minutos;
 
     if (faltan <= 60) {
-      return estadoHTML("closing-soon", "🟠 Cierra pronto", `Cierran en ${hm(faltan)}`);
+      return estadoHTML(
+        "closing-soon",
+        "🟠 Cierra pronto",
+        `Cierran en ${hm(faltan)}`
+      );
     }
 
-    return estadoHTML("open", "🟢 Abierto ahora", `Cierran a las ${formato(h.cierra.h, h.cierra.m)}`);
+    return estadoHTML(
+      "open",
+      "🟢 Abierto ahora",
+      `Cierran a las ${formato(horario.cierra)}`
+    );
   }
 
-  let proxima = new Date(abre);
+  // Antes de abrir
 
-  if (ahora >= cierra) {
-    proxima.setDate(proxima.getDate() + 1);
-    const nd = proxima.getDay();
+  if (minutos < horario.abre) {
 
-    if (nd >= 1 && nd <= 5) {
-      proxima.setHours(horarios.semana.abre.h, horarios.semana.abre.m, 0, 0);
-    } else if (nd === 6) {
-      proxima.setHours(horarios.sabado.abre.h, horarios.sabado.abre.m, 0, 0);
-    } else {
-      proxima.setHours(horarios.domingo.abre.h, horarios.domingo.abre.m, 0, 0);
+    const faltan = horario.abre - minutos;
+
+    if (faltan <= 60) {
+      return estadoHTML(
+        "opening-soon",
+        "🟠 Abre pronto",
+        `Abren en ${hm(faltan)}`
+      );
+    }
+
+    return estadoHTML(
+      "closed",
+      "🔴 Cerrado",
+      `Abren hoy a las ${formato(horario.abre)}`
+    );
+  }
+
+  // Buscar el siguiente día de apertura
+
+  const nombresDias = [
+    "domingo",
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+  ];
+
+  for (let i = 1; i <= 7; i++) {
+
+    const siguienteDia = (dia + i) % 7;
+
+    const siguienteHorario = horarioDelDia(
+      siguienteDia,
+      config
+    );
+
+    if (siguienteHorario) {
+
+      const etiqueta = i === 1
+        ? "mañana"
+        : `el ${nombresDias[siguienteDia]}`;
+
+      return estadoHTML(
+        "closed",
+        "🔴 Cerrado",
+        `Abren ${etiqueta} a las ${formato(siguienteHorario.abre)}`
+      );
     }
   }
 
-  const faltan = minutosHasta(ahora, proxima);
-
-  if (faltan <= 60) {
-    return estadoHTML("opening-soon", "🟠 Abre pronto", `Abren en ${hm(faltan)}`);
-  }
-
-  return estadoHTML("closed", "🔴 Cerrado", `Abren ${proxima.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" })}`);
+  return estadoHTML(
+    "closed",
+    "🔴 Cerrado",
+    "Consulta nuestro horario por WhatsApp"
+  );
 }
 
 function actualizarEstados() {
-  const ahora = new Date();
 
-  const configs = {
-    "estado-texcoco": { closedOnSunday: false },
-    "estado-chicoloapan": { closedOnSunday: false },
-"estado-zaragoza": { closedOnSunday: true },
-    "estado-central": { closedOnSunday: true },
-    "estado-santarosa": { closedOnSunday: false },
-    "estado-neza": { closedOnSunday: false },
-    "estado-losreyes": { closedOnSunday: false },
-    "estado-ixtapaluca": { closedOnSunday: false },
-    "estado-chimalhuacan": { closedOnSunday: false },
-    "estado-ermita": { closedOnSunday: false }
-  };
+  const ahora = obtenerHoraMexico();
 
-  sucursales.forEach((id) => {
-    const html = calcularEstadoSucursal(ahora, configs[id] || { closedOnSunday: false });
-    aplicar(id, html);
+  Object.entries(sucursales).forEach(([id, config]) => {
+
+    const elemento = document.getElementById(id);
+
+    if (elemento) {
+      elemento.innerHTML = calcularEstadoSucursal(
+        ahora,
+        config
+      );
+    }
+
   });
 }
 
 actualizarEstados();
-setInterval(actualizarEstados, 60000);
 
-// Detectar automáticamente el modo del sistema
-const media = window.matchMedia("(prefers-color-scheme: dark)");
+setInterval(actualizarEstados, 30000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    actualizarEstados();
+  }
+});
+
+// ================= TEMA DEL SISTEMA =================
+
+const media = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+);
 
 function actualizarTema() {
-  if (media.matches) {
-    document.body.classList.add("dark");
-  } else {
-    document.body.classList.remove("dark");
-  }
+  document.body.classList.toggle("dark", media.matches);
 }
 
 actualizarTema();
@@ -210,7 +322,7 @@ if (typeof media.addEventListener === "function") {
   media.addListener(actualizarTema);
 }
 
-// ================= SUCURSAL MÁS CERCANA =================
+// ================= SUCURSALES ACTIVAS =================
 
 const ubicacionesUVAN = [
   {
@@ -232,16 +344,10 @@ const ubicacionesUVAN = [
     maps: "https://maps.app.goo.gl/6KPNaBt4Tt4oi6n9A?g_st=ac"
   },
   {
-    nombre: "Santa Rosa",
+    nombre: "Santa Rosa Outlet",
     lat: 19.4087388,
     lng: -98.9003034,
     maps: "https://maps.app.goo.gl/GcoLjX25NzuEHpDRA?g_st=ac"
-  },
-  {
-    nombre: "Chimalhuacán",
-    lat: 19.4289192,
-    lng: -98.9622497,
-    maps: "https://maps.app.goo.gl/x2eJgJ65VEjt4BFj8"
   },
   {
     nombre: "Nezahualcóyotl",
@@ -256,98 +362,202 @@ const ubicacionesUVAN = [
     maps: "https://maps.app.goo.gl/rK3GeP3tyu62Vuha8?g_st=ac"
   },
   {
-    nombre: "Ermita",
-    lat: 19.3506632,
-    lng: -99.0176759,
-    maps: "https://maps.app.goo.gl/cK1w6S12ywzBXtAFA?g_st=ac"
-  },
-{
     nombre: "Zaragoza",
     lat: 19.3822630,
     lng: -99.0299500,
     maps: "https://maps.app.goo.gl/9uiX5Advr6fyXXDV9"
-}
+  }
 ];
 
+// ================= GEOLOCALIZACIÓN =================
+
 function distanciaKm(lat1, lon1, lat2, lon2) {
+
   const R = 6371;
+
   const dLat = (lat2 - lat1) * Math.PI / 180;
+
   const dLon = (lon2 - lon1) * Math.PI / 180;
+
   const a =
     Math.sin(dLat / 2) ** 2 +
     Math.cos(lat1 * Math.PI / 180) *
-      Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLon / 2) ** 2;
-  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) ** 2;
+
+  const valor = Math.min(1, Math.max(0, a));
+
+  return R * (
+    2 * Math.atan2(
+      Math.sqrt(valor),
+      Math.sqrt(1 - valor)
+    )
+  );
 }
 
+let sucursalSeleccionada = null;
+
 function buscarSucursalMasCercana() {
+
   const texto = document.getElementById("texto-cercana");
+
   const boton = document.getElementById("buscarSucursal");
+
   if (!texto || !boton) return;
 
-  texto.innerHTML = "📡 Buscando ubicación...";
+  // Abrir Google Maps si ya existe un resultado
 
-  if (!navigator.geolocation) {
-    texto.innerHTML = "❌ Tu navegador no soporta geolocalización.";
+  if (sucursalSeleccionada) {
+    window.open(
+      sucursalSeleccionada.maps,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
     return;
   }
 
+  if (!navigator.geolocation) {
+
+    texto.textContent =
+      "Tu navegador no admite geolocalización.";
+
+    return;
+  }
+
+  texto.textContent = "📡 Buscando tu ubicación...";
+
+  boton.disabled = true;
+  boton.textContent = "Buscando...";
+
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude } = pos.coords;
+
+    (posicion) => {
+
+      const { latitude, longitude } = posicion.coords;
+
       let mejor = null;
 
-      ubicacionesUVAN.forEach((s) => {
-        const d = distanciaKm(latitude, longitude, s.lat, s.lng);
-        if (!mejor || d < mejor.d) mejor = { ...s, d };
+      ubicacionesUVAN.forEach(sucursal => {
+
+        const distancia = distanciaKm(
+          latitude,
+          longitude,
+          sucursal.lat,
+          sucursal.lng
+        );
+
+        if (!mejor || distancia < mejor.d) {
+          mejor = {
+            ...sucursal,
+            d: distancia
+          };
+        }
+
       });
 
+      sucursalSeleccionada = mejor;
+
       texto.innerHTML = `
-        <strong>🏪 ${mejor.nombre}</strong><br>
-        📏 ${mejor.d.toFixed(1)} km de ti
+        <strong>🏪 UVAN BATTERY ${mejor.nombre}</strong>
+        <br>
+        📏 A ${mejor.d.toFixed(1)} km aproximadamente
+        <br>
+        <small>Distancia en línea recta.</small>
       `;
 
       boton.textContent = "🧭 Cómo llegar";
-      boton.onclick = () => window.open(mejor.maps, "_blank", "noopener,noreferrer");
+
+      boton.disabled = false;
     },
-    () => {
-      texto.innerHTML = "⚠️ No fue posible obtener tu ubicación.";
+
+    (error) => {
+
+      let aviso = "No fue posible obtener tu ubicación.";
+
+      if (error.code === 1) {
+        aviso = "Activa los permisos de ubicación e inténtalo nuevamente.";
+      }
+
+      if (error.code === 2) {
+        aviso = "Tu ubicación no está disponible.";
+      }
+
+      if (error.code === 3) {
+        aviso = "La búsqueda tardó demasiado. Inténtalo nuevamente.";
+      }
+
+      texto.textContent = `⚠️ ${aviso}`;
+
+      boton.textContent = "📍 Intentar nuevamente";
+
+      boton.disabled = false;
     },
+
     {
       enableHighAccuracy: true,
-      timeout: 10000,
-      maximumAge: 0
+      timeout: 15000,
+      maximumAge: 60000
     }
+
   );
 }
 
 const btnBuscar = document.getElementById("buscarSucursal");
+
 if (btnBuscar) {
-  btnBuscar.addEventListener("click", buscarSucursalMasCercana);
+  btnBuscar.addEventListener(
+    "click",
+    buscarSucursalMasCercana
+  );
 }
 
 // ================= MENÚ LATERAL =================
 
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("overlay");
+(() => {
 
-function abrirMenu() {
-  if (!sidebar || !overlay) return;
-  sidebar.classList.add("open");
-  overlay.classList.add("show");
-}
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("overlay");
 
-function cerrarMenu() {
-  if (!sidebar || !overlay) return;
-  sidebar.classList.remove("open");
-  overlay.classList.remove("show");
-}
+  if (!menuBtn || !sidebar || !overlay) return;
 
-if (menuBtn) menuBtn.addEventListener("click", abrirMenu);
-if (overlay) overlay.addEventListener("click", cerrarMenu);
+  menuBtn.setAttribute("aria-expanded", "false");
 
-document.querySelectorAll("#sidebar a").forEach((link) => {
-  link.addEventListener("click", cerrarMenu);
-});
+  function abrirMenu() {
+
+    sidebar.classList.add("open");
+
+    overlay.classList.add("show");
+
+    menuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function cerrarMenu() {
+
+    sidebar.classList.remove("open");
+
+    overlay.classList.remove("show");
+
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  menuBtn.addEventListener("click", abrirMenu);
+
+  overlay.addEventListener("click", cerrarMenu);
+
+  sidebar.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", cerrarMenu);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      cerrarMenu();
+    }
+  });
+
+})();
+
+// ==========================================================
+// FIN — UVAN BATTERY v9
+// ==========================================================
